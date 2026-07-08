@@ -18,12 +18,6 @@ O projeto segue princípios de separação de responsabilidades, componentes reu
 
 ---
 
-## 🚀 Demonstração
-
-🔗 **Aplicação:** https://selltop.vercel.app
-
-> A versão online é implantada automaticamente através da Vercel.
-
 ## Principais funcionalidades
 
 - Login
@@ -39,6 +33,14 @@ O projeto segue princípios de separação de responsabilidades, componentes reu
 - Componentes reutilizáveis
 - Layout responsivo
 - Deploy automatizado
+
+---
+
+## 🚀 Demonstração
+
+🔗 **Aplicação:** https://selltop.vercel.app
+
+> A versão online é implantada automaticamente através da Vercel.
 
 ---
 
