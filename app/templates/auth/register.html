@@ -1,57 +1,110 @@
 {% extends "layouts/auth.html" %}
+
 {% from "components/forms.html" import input %}
 
-{% block title %}Cadastro{% endblock %}
+{% block title %}
+Cadastro • {{ APP_NAME }}
+{% endblock %}
 
 {% block auth_content %}
 
-<h2 class="mb-3">Criar conta</h2>
-<p class="text-muted mb-4">Comece gratuitamente</p>
+<div class="auth-card-header">
 
-<form method="POST">
-
-  {{ input(
-    "name",
-    "Nome completo",
-    "text",
-    "Seu nome",
-    "",
-    true,
-    true
-  ) }}
-
-  {{ input(
-    "email",
-    "E-mail",
-    "email",
-    "seu@email.com",
-    "",
-    true
-  ) }}
-
-  {{ input(
-    "password",
-    "Senha",
-    "password",
-    "••••••••",
-    "",
-    true,
-    false,
-    "",
-    "Mínimo 8 caracteres, 1 maiúscula, 1 número e 1 símbolo."
-  ) }}
-
-  <button type="submit" class="btn btn-primary w-100 mt-3">
+  <h2 class="auth-card-title">
     Criar conta
+  </h2>
+
+  <p class="auth-card-subtitle">
+    Comece gratuitamente
+  </p>
+
+</div>
+
+<form
+  method="POST"
+  novalidate
+  data-validate
+>
+
+  {{ input(
+    name="name",
+    label="Nome completo",
+    type="text",
+    placeholder="Seu nome",
+    required=true,
+    autofocus=true,
+    autocomplete="name",
+    icon="person"
+  ) }}
+
+  {{ input(
+    name="email",
+    label="E-mail",
+    type="email",
+    placeholder="seu@email.com",
+    required=true,
+    autocomplete="email",
+    icon="envelope"
+  ) }}
+
+  {{ input(
+    name="password",
+    label="Senha",
+    type="password",
+    placeholder="Crie uma senha",
+    required=true,
+    autocomplete="new-password",
+    icon="lock",
+    hint="Mínimo de 8 caracteres",
+    attrs={
+      "data-validate-password": "true",
+      "data-password": "true"
+    }
+) }}
+
+{{ input(
+    name="confirm_password",
+    label="Confirmar senha",
+    type="password",
+    placeholder="Digite novamente",
+    required=true,
+    autocomplete="new-password",
+    icon="shield-lock",
+    attrs={
+      "data-confirm-password": "true"
+    }
+) }}
+
+  <button
+    type="submit"
+    class="btn btn-primary btn-full mt-3"
+  >
+    <i class="bi bi-person-plus"></i>
+
+    <span>
+      Criar conta
+    </span>
   </button>
 
 </form>
 
-<hr class="my-4">
+<div class="auth-footer text-center mt-4">
 
-<p class="text-center text-muted">
-  Já tem conta?
-  <a href="{{ url_for('auth.login') }}">Entrar</a>
-</p>
+  <span class="text-muted">
+    Já possui conta?
+  </span>
 
+  <a
+    class="auth-link"
+    href="{{ url_for('auth.login') }}"
+  >
+    Entrar
+  </a>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth/register.js') }}"></script>
 {% endblock %}

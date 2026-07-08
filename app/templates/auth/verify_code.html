@@ -1,42 +1,65 @@
 {% extends "layouts/auth.html" %}
 
-{% block title %}Verificar E-mail{% endblock %}
+{% from "components/forms.html" import input %}
 
-{% block content %}
-<div class="card">
-  <h1 class="card-title">Verificar E-mail</h1>
-  <p class="card-subtitle">
-    Enviamos um código de 6 dígitos para <strong>{{ email }}</strong>.
-    Ele expira em <strong>5 minutos</strong>.
+{% block title %}
+Verificar E-mail • {{ APP_NAME }}
+{% endblock %}
+
+{% block auth_content %}
+
+<div class="auth-card-header">
+
+  <h2 class="auth-card-title">
+    Verificar e-mail
+  </h2>
+
+  <p class="auth-card-subtitle">
+    Enviamos um código de 6 dígitos para
+    <strong>{{ email }}</strong>
   </p>
 
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-      <div class="alert alert-{{ category }}">{{ message }}</div>
-    {% endfor %}
-  {% endwith %}
-
-  <form method="POST">
-    <input type="hidden" name="email" value="{{ email }}">
-    <div class="form-group">
-      <label for="code">Código de verificação</label>
-      <input
-        type="text"
-        id="code"
-        name="code"
-        maxlength="6"
-        placeholder="000000"
-        autocomplete="one-time-code"
-        autofocus
-        required
-      >
-    </div>
-    <button type="submit" class="btn btn-primary">Verificar</button>
-  </form>
-
-  <div class="card-footer">
-    Não recebeu o código?
-    <a href="{{ url_for('auth.resend_verification') }}">Reenviar</a>
-  </div>
 </div>
+
+<form method="POST">
+
+  <input
+    type="hidden"
+    name="email"
+    value="{{ email }}"
+  >
+
+  {{ input(
+    name="code",
+    label="Código de verificação",
+    type="text",
+    placeholder="000000",
+    required=true,
+    autofocus=true,
+    autocomplete="one-time-code",
+    icon="shield-lock",
+    hint="O código expira em 5 minutos."
+  ) }}
+
+  <button
+    type="submit"
+    class="btn btn-primary w-100 mt-3"
+  >
+    Verificar código
+  </button>
+
+</form>
+
+<div class="text-center mt-4">
+
+  <span class="text-muted">
+    Não recebeu o código?
+  </span>
+
+  <a href="{{ url_for('auth.resend_verification') }}">
+    Reenviar
+  </a>
+
+</div>
+
 {% endblock %}
