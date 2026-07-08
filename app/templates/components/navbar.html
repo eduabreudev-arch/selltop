@@ -1,40 +1,153 @@
-<nav class="navbar">
+<nav class="navbar navbar-expand-lg app-navbar">
 
-  <a
-    class="navbar-brand"
-    href="{{ url_for('pages.dashboard') }}"
-  >
+  <div class="container-fluid">
 
-    <img
-      id="theme-logo"
-      src="{{ url_for('static', filename='img/logo/logo_dark.svg') }}"
-      alt="{{ APP_NAME }}"
-    >
-
-  </a>
-
-  <div class="navbar-links">
+    <!-- BRAND -->
 
     <a
-      class="nav-link"
+      class="navbar-brand"
       href="{{ url_for('pages.dashboard') }}"
     >
-      Dashboard
+
+      <img
+        id="theme-navbar-logo"
+        class="navbar-logo"
+        src="{{ url_for('static', filename='img/logo/logo.svg') }}"
+        alt="{{ APP_NAME }}"
+      >
+
     </a>
 
-    <a
-      class="nav-link"
-      href="{{ url_for('user.profile') }}"
-    >
-      Perfil
-    </a>
+    <!-- MOBILE -->
 
     <button
-      id="theme-toggle"
-      class="btn btn-sm"
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent"
+      aria-controls="navbarContent"
+      aria-expanded="false"
+      aria-label="Abrir navegação"
     >
-      <i class="bi bi-moon"></i>
+
+      <i class="bi bi-list"></i>
+
     </button>
+
+    <!-- NAV -->
+
+    <div
+      class="collapse navbar-collapse"
+      id="navbarContent"
+    >
+
+      <!-- LEFT -->
+
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+
+          <a
+            class="nav-link"
+            href="{{ url_for('pages.dashboard') }}"
+          >
+            Dashboard
+          </a>
+
+        </li>
+
+      </ul>
+
+      <!-- RIGHT -->
+
+      <div class="navbar-user">
+
+        <div class="navbar-user-info">
+
+          <span class="navbar-user-name">
+            {{ session.user_name }}
+          </span>
+
+          <span class="navbar-user-role">
+            {{ session.user_role }}
+          </span>
+
+        </div>
+
+        <div class="dropdown">
+
+          <button
+            class="btn navbar-avatar"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+
+            <i class="bi bi-person-circle"></i>
+
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+
+            <li>
+
+              <a
+                class="dropdown-item"
+                href="{{ url_for('user.profile') }}"
+              >
+
+                <i class="bi bi-person"></i>
+
+                Perfil
+
+              </a>
+
+            </li>
+
+            {% if session.user_role == "admin" %}
+
+            <li>
+
+              <a
+                class="dropdown-item"
+                href="{{ url_for('admin.users') }}"
+              >
+
+                <i class="bi bi-shield-lock"></i>
+
+                Administração
+
+              </a>
+
+            </li>
+
+            {% endif %}
+
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+
+              <a
+                class="dropdown-item text-danger"
+                href="{{ url_for('auth.logout') }}"
+              >
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                Sair
+
+              </a>
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
 
   </div>
 
