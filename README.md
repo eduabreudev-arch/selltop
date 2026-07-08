@@ -1,10 +1,6 @@
 # SELLTOP
 
 <p align="center">
-  <img src="docs/images/logo.png" width="220">
-</p>
-
-<p align="center">
 
 Sistema SaaS moderno desenvolvido em Flask, com foco em arquitetura limpa, autenticação segura, escalabilidade e boas práticas de engenharia de software.
 
